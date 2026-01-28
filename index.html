@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitTrack Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec6d",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d1b13] dark:text-white min-h-screen transition-colors duration-200">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-solid border-[#e7f3ec] dark:border-white/10 px-4 md:px-20 lg:px-40 py-3">
+<div class="flex items-center justify-between max-w-[1200px] mx-auto">
+<div class="flex items-center gap-4">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">exercise</span>
+</div>
+<h2 class="text-[#0d1b13] dark:text-white text-xl font-bold leading-tight tracking-tight">FitTrack</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-primary text-sm font-semibold leading-normal" href="#">Home</a>
+<a class="text-[#0d1b13] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Activity</a>
+<a class="text-[#0d1b13] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Goals</a>
+<a class="text-[#0d1b13] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Profile</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-[#e7f3ec] dark:bg-white/10 text-[#0d1b13] dark:text-white hover:bg-primary/20 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-[#e7f3ec] dark:bg-white/10 text-[#0d1b13] dark:text-white hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0GvBqtFWVHjJIIIhRdI67u9P1TDti80-DKd8_BxMoRNrDdlnlHnMxVcfu0PCJEH_EpbiON6jZ5cn-ppFZb94GtyPnzX35W0dXHrDs8rMT7jZ5mlFWA-ku_K28L2XbtPV_s1vuGIwv-6XMkNwOiNr9okT7QSFiLcSd2UleXgsWbdLjfbe06Ct28nsOQL192g7R7fWpurKSbWOBlnfXMfW9t3jtF6qVsSgrIhhxPPGTRXKW6xZwD8Vq_7_nAdjAD9Rx995FEeC9_U0");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-[1200px] mx-auto w-full px-4 md:px-10 lg:px-20 py-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex flex-col gap-1">
+<p class="text-[#0d1b13] dark:text-white text-4xl font-black leading-tight tracking-tight">Welcome back, Alex!</p>
+<p class="text-[#4c9a6c] dark:text-primary text-base font-normal">Monday, Oct 23rd • You're on a 5-day streak!</p>
+</div>
+<button class="bg-primary text-[#0d1b13] px-6 py-2.5 rounded-lg font-bold text-sm shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                    + Log Activity
+                </button>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- Circular Stat 1 -->
+<div class="flex flex-col items-center gap-4 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#cfe7d9] dark:border-white/10 shadow-sm">
+<div class="relative flex items-center justify-center">
+<svg class="size-24">
+<circle class="text-gray-200 dark:text-gray-700" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="37.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-bold">85%</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Daily Steps</p>
+<p class="text-xl font-bold">8,500 / 10k</p>
+</div>
+</div>
+<!-- Circular Stat 2 -->
+<div class="flex flex-col items-center gap-4 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#cfe7d9] dark:border-white/10 shadow-sm">
+<div class="relative flex items-center justify-center">
+<svg class="size-24">
+<circle class="text-gray-200 dark:text-gray-700" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-orange-400" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="100.4" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-bold">60%</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Calories Burned</p>
+<p class="text-xl font-bold">1,200 kcal</p>
+</div>
+</div>
+<!-- Circular Stat 3 -->
+<div class="flex flex-col items-center gap-4 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#cfe7d9] dark:border-white/10 shadow-sm">
+<div class="relative flex items-center justify-center">
+<svg class="size-24">
+<circle class="text-gray-200 dark:text-gray-700" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-blue-400" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="125.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-bold">50%</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Distance</p>
+<p class="text-xl font-bold">5.0 / 10 km</p>
+</div>
+</div>
+<!-- Circular Stat 4 -->
+<div class="flex flex-col items-center gap-4 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#cfe7d9] dark:border-white/10 shadow-sm">
+<div class="relative flex items-center justify-center">
+<svg class="size-24">
+<circle class="text-gray-200 dark:text-gray-700" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-purple-400" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-bold">75%</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Workout Time</p>
+<p class="text-xl font-bold">45 / 60 min</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Activities -->
+<div class="lg:col-span-2 space-y-6">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold">Recent Activities</h2>
+<a class="text-primary text-sm font-semibold" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-white/5 border border-[#cfe7d9] dark:border-white/10 hover:shadow-md transition-shadow">
+<div class="size-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">directions_run</span>
+</div>
+<div>
+<p class="font-bold">Morning Run</p>
+<p class="text-sm text-gray-500">5.2 km • 28 mins</p>
+</div>
+<div class="ml-auto text-right">
+<p class="font-bold text-primary">320</p>
+<p class="text-[10px] uppercase text-gray-400">Kcal</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-white/5 border border-[#cfe7d9] dark:border-white/10 hover:shadow-md transition-shadow">
+<div class="size-14 rounded-lg bg-blue-400/20 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined text-3xl">directions_bike</span>
+</div>
+<div>
+<p class="font-bold">Evening Cycle</p>
+<p class="text-sm text-gray-500">12 km • 45 mins</p>
+</div>
+<div class="ml-auto text-right">
+<p class="font-bold text-blue-500">450</p>
+<p class="text-[10px] uppercase text-gray-400">Kcal</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-white/5 border border-[#cfe7d9] dark:border-white/10 hover:shadow-md transition-shadow">
+<div class="size-14 rounded-lg bg-purple-400/20 flex items-center justify-center text-purple-500">
+<span class="material-symbols-outlined text-3xl">self_improvement</span>
+</div>
+<div>
+<p class="font-bold">Yoga Flow</p>
+<p class="text-sm text-gray-500">Intermediate • 20 mins</p>
+</div>
+<div class="ml-auto text-right">
+<p class="font-bold text-purple-500">110</p>
+<p class="text-[10px] uppercase text-gray-400">Kcal</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-white/5 border border-[#cfe7d9] dark:border-white/10 hover:shadow-md transition-shadow">
+<div class="size-14 rounded-lg bg-orange-400/20 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined text-3xl">fitness_center</span>
+</div>
+<div>
+<p class="font-bold">Strength Training</p>
+<p class="text-sm text-gray-500">Full Body • 40 mins</p>
+</div>
+<div class="ml-auto text-right">
+<p class="font-bold text-orange-500">280</p>
+<p class="text-[10px] uppercase text-gray-400">Kcal</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Visual Section -->
+<div class="rounded-xl overflow-hidden relative h-48 bg-primary/10 flex items-center px-10 border border-primary/20">
+<div class="z-10 max-w-xs">
+<h3 class="text-2xl font-black mb-2">Weekend Challenge</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Complete 30km of cycling to earn the 'Tour de Force' badge.</p>
+<button class="bg-[#0d1b13] text-white px-4 py-2 rounded font-bold text-xs uppercase tracking-widest">Join Challenge</button>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 bg-cover bg-center opacity-40 mix-blend-multiply" data-alt="Action shot of a person cycling outdoors" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJbnbWXbcdxPdOG_hkP01A30WWsMeEHYoiMpKllHbCe4vqfFd5rby3lWw5XtmomGZ0_cqwLyXiZ1okhuCM_q4LI4P12hvhzEANlGjy5loise6NLejckyHBxa8kOyQj6PZg22qXdJWCPAdrFm3zxWG8HWu2aQOS_K_u-MwaFMVE5uZxUD9eD-5kt8vI2XVcHNImXR--uZihHvaj_ABekFI9ZMZNu4DzDY-s2HaQZP2nJok7BHOgrtMCjcYm0NSd0eGHdhFGt3FVNVI');"></div>
+</div>
+</div>
+<!-- Right Column: Sidebar Widgets -->
+<div class="space-y-6">
+<!-- BMI Calculator Widget -->
+<div class="rounded-xl bg-white dark:bg-white/5 p-6 border border-[#cfe7d9] dark:border-white/10 shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">calculate</span>
+<h3 class="font-bold">BMI Calculator</h3>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex-1">
+<label class="text-[10px] font-bold uppercase text-gray-500 block mb-1">Height (cm)</label>
+<input class="w-full bg-background-light dark:bg-white/10 border-none rounded-lg text-sm focus:ring-primary" type="number" value="180"/>
+</div>
+<div class="flex-1">
+<label class="text-[10px] font-bold uppercase text-gray-500 block mb-1">Weight (kg)</label>
+<input class="w-full bg-background-light dark:bg-white/10 border-none rounded-lg text-sm focus:ring-primary" type="number" value="75"/>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-primary/10 border border-primary/20 text-center">
+<p class="text-xs text-gray-500 uppercase font-bold">Your BMI</p>
+<p class="text-3xl font-black text-primary">23.1</p>
+<p class="text-xs font-semibold text-primary">Normal Weight</p>
+</div>
+</div>
+</div>
+<!-- Daily Goals Tracker -->
+<div class="rounded-xl bg-white dark:bg-white/5 p-6 border border-[#cfe7d9] dark:border-white/10 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-500">task_alt</span>
+<h3 class="font-bold">Daily Goals</h3>
+</div>
+</div>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">Water Intake</span>
+<span class="text-gray-500">2.5 / 3.0 L</span>
+</div>
+<div class="w-full h-2 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 rounded-full" style="width: 83%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">Sleep Quality</span>
+<span class="text-gray-500">7.5 / 8.0 hr</span>
+</div>
+<div class="w-full h-2 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-purple-500 rounded-full" style="width: 93%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">Calorie Budget</span>
+<span class="text-gray-500">1800 / 2200 kcal</span>
+</div>
+<div class="w-full h-2 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 70%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border-2 border-dashed border-[#cfe7d9] dark:border-white/20 rounded-lg text-sm font-bold text-gray-400 hover:border-primary hover:text-primary transition-colors">
+                            + Add New Goal
+                        </button>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto border-t border-[#e7f3ec] dark:border-white/10 py-8 px-4 text-center">
+<p class="text-sm text-gray-500">© 2023 FitTrack Inc. All rights reserved.</p>
+</footer>
+</div>
+</body></html>
